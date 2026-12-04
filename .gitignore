@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+informe*.json
+*.docx
+~$*
+miembros-vectores.png

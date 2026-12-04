@@ -1,0 +1,13 @@
+{
+  "repositorio": "repo-checker\\tests\\fixtures\\repo_limpio",
+  "fecha": "2026-12-04T11:29:46+00:00",
+  "version": "1.0.0",
+  "riesgo": "bajo",
+  "resumen": {
+    "bajo": 0,
+    "medio": 0,
+    "alto": 0
+  },
+  "archivos_analizados": 3,
+  "hallazgos": []
+}

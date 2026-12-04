@@ -1,0 +1,11 @@
+========================================================================
+ repo-checker 1.0.0 · análisis estático (no se ha ejecutado nada)
+========================================================================
+ Repositorio : .\repo-checker\tests\fixtures\repo_limpio
+ Ficheros    : 3
+ Hallazgos   : 0  (alto=0, medio=0, bajo=0)
+ RIESGO      : BAJO
+------------------------------------------------------------------------
+ Sin hallazgos. Aun así, ábrelo en Modo restringido e instala con --ignore-scripts.
+------------------------------------------------------------------------
+ Informe JSON guardado en: docs/capturas/repo-checker_repo_limpio.json

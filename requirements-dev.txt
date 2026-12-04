@@ -1,0 +1,2 @@
+-r delegation-monitor/requirements.txt
+pytest>=8

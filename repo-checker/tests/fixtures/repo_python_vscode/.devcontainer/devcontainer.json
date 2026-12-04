@@ -1,0 +1,7 @@
+{
+  // FIXTURE INOFENSIVA
+  "name": "prueba-tecnica",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "initializeCommand": "echo fixture: initializeCommand inofensivo",
+  "postCreateCommand": "echo fixture: postCreateCommand inofensivo"
+}

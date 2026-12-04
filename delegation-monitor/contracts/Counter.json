@@ -1,0 +1,47 @@
+{
+  "contractName": "Counter",
+  "compiler": "solc 0.8.28 (forge build --use 0.8.28 --evm-version cancun)",
+  "source": "Counter.sol",
+  "abi": [
+    {
+      "type": "function",
+      "name": "increment",
+      "inputs": [],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "number",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "event",
+      "name": "Incremented",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "newValue",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    }
+  ],
+  "bytecode": "0x6080604052348015600e575f5ffd5b506101958061001c5f395ff3fe608060405234801561000f575f5ffd5b5060043610610034575f3560e01c80638381f58a14610038578063d09de08a14610056575b5f5ffd5b610040610060565b60405161004d91906100e6565b60405180910390f35b61005e610065565b005b5f5481565b60015f5f828254610076919061012c565b925050819055503073ffffffffffffffffffffffffffffffffffffffff167f38ac789ed44572701765277c4d0970f2db1c1a571ed39e84358095ae4eaa54205f546040516100c491906100e6565b60405180910390a2565b5f819050919050565b6100e0816100ce565b82525050565b5f6020820190506100f95f8301846100d7565b92915050565b7f4e487b71000000000000000000000000000000000000000000000000000000005f52601160045260245ffd5b5f610136826100ce565b9150610141836100ce565b9250828201905080821115610159576101586100ff565b5b9291505056fea2646970667358221220e2c669f46f6a69a0146c28b5599e42ef0eb1953475a55df244a92a314eab0b6964736f6c634300081c0033"
+}

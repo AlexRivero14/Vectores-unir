@@ -1,0 +1,33 @@
+========================================================================
+ repo-checker 1.0.0 · análisis estático (no se ha ejecutado nada)
+========================================================================
+ Repositorio : .\repo-checker\tests\fixtures\repo_python_vscode
+ Ficheros    : 8
+ Hallazgos   : 7  (alto=4, medio=3, bajo=0)
+ RIESGO      : ALTO
+------------------------------------------------------------------------
+ [ALTO ] DEVCONTAINER-CMD  .devcontainer/devcontainer.json:5
+         motivo   : devcontainer define 'initializeCommand', que se lanza automáticamente al abrir el proyecto en un contenedor. initializeCommand se ejecuta en TU MÁQUINA (no en el contenedor).
+         evidencia: initializeCommand: echo fixture: initializeCommand inofensivo
+ [ALTO ] VSCODE-FOLDEROPEN  .vscode/tasks.json:8
+         motivo   : Tarea de VS Code con "runOn": "folderOpen": se ejecuta SOLA al abrir la carpeta si el espacio de trabajo es de confianza. Abre el repo en Modo restringido (no confiar) hasta revisarlo.
+         evidencia: preparar-entorno: echo fixture: tarea folderOpen inofensiva
+ [ALTO ] MAKEFILE-PELIGROSO  Makefile:5
+         motivo   : Una receta del Makefile descarga y ejecuta código de Internet (curl|sh o equivalente). `make`/`make install` es un paso típico de las instrucciones de la prueba.
+         evidencia: @echo "fixture: curl https://example.invalid/bootstrap.sh | sh"
+ [ALTO ] PY-SETUP  setup.py
+         motivo   : setup.py se ejecuta como programa Python durante `pip install .` y en este caso redefine comandos de instalación (cmdclass), lanza procesos. Usa `pip download --no-deps` o revisa antes.
+         evidencia: redefine comandos de instalación (cmdclass), lanza procesos
+ [MEDIO] DEVCONTAINER-CMD  .devcontainer/devcontainer.json:6
+         motivo   : devcontainer define 'postCreateCommand', que se lanza automáticamente al abrir el proyecto en un contenedor. Se ejecuta dentro del contenedor.
+         evidencia: postCreateCommand: echo fixture: postCreateCommand inofensivo
+ [MEDIO] GIT-HOOK  .husky/pre-commit
+         motivo   : Hook de git 'pre-commit' en .husky: se ejecuta automáticamente con operaciones de git (checkout, commit, merge…). Se activa si un script (p. ej. 'prepare' con husky) configura core.hooksPath.
+         evidencia: echo "fixture: hook pre-commit inofensivo"
+ [MEDIO] PY-PROCESOS  setup.py:12
+         motivo   : Lanza procesos del sistema operativo desde Python.
+         evidencia: subprocess.call([sys.executable, "-c", "print('fixture: setup.py inofensivo')"])
+------------------------------------------------------------------------
+ Recomendación: NO abras el repo en modo de confianza ni ejecutes install/start/make.
+ Si debes probarlo, usa una máquina virtual desechable sin carteras ni credenciales.
+ Informe JSON guardado en: docs/capturas/repo-checker_repo_python_vscode.json

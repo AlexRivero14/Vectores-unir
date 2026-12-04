@@ -1,0 +1,11 @@
+{
+  "name": "prueba-tecnica-limpia",
+  "version": "1.0.0",
+  "description": "Fixture inofensiva: prueba técnica sin ejecución automática",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

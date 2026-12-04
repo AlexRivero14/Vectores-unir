@@ -1,0 +1,70 @@
+Arrancando anvil en 127.0.0.1:8545 …
+
+════════════════════════════════════════════════════════════════════════
+ PASO 1. Cadena local y cuentas de prueba
+════════════════════════════════════════════════════════════════════════
+   RPC: http://127.0.0.1:8545 · chain_id 31337 (Anvil) · bloque 0
+   Hot wallet (cuenta #1 de Anvil): 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+   Patrocinador (cuenta #0, paga el gas): 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+   Saldo hot wallet: 10000 ETH
+
+════════════════════════════════════════════════════════════════════════
+ PASO 2. Despliegue del contrato inocuo Counter
+════════════════════════════════════════════════════════════════════════
+   Counter desplegado en 0x5FbDB2315678afecb367f032d93F642f64180aa3
+   Solo tiene increment() y number(): no recibe ni envía ETH ni tokens.
+
+════════════════════════════════════════════════════════════════════════
+ PASO 3. El monitor revisa las cuentas ANTES de la delegación
+════════════════════════════════════════════════════════════════════════
+[OK    ] 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 (hot-wallet (víctima))
+          tipo=eoa  código=0x
+          EOA sin código: sin delegación EIP-7702.
+[OK    ] 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 (patrocinador)
+          tipo=eoa  código=0x
+          EOA sin código: sin delegación EIP-7702.
+
+════════════════════════════════════════════════════════════════════════
+ PASO 4. Delegación EIP-7702 de la hot wallet hacia Counter
+════════════════════════════════════════════════════════════════════════
+   1) La hot wallet firma una autorización (chainId, dirección del contrato, nonce).
+   2) El patrocinador la mete en una transacción de tipo 4 (set-code) dirigida a la hot wallet
+      con calldata increment(): el código de Counter se ejecuta EN la hot wallet.
+      (En el robo real, el contrato delegado tenía funciones para mover fondos; aquí, no.)
+   Transacción tipo 4 minada en el bloque 2
+   eth_getCode(hot wallet) = 0xef01005fbdb2315678afecb367f032d93f642f64180aa3
+                             └ef0100┘└──────── dirección de Counter ────────┘
+   number en el almacenamiento de la HOT WALLET = 1; en el propio contrato Counter = 0
+   => el código delegado actúa con la identidad y el almacenamiento de la EOA.
+
+════════════════════════════════════════════════════════════════════════
+ PASO 5. El monitor revisa las cuentas DESPUÉS de la delegación
+════════════════════════════════════════════════════════════════════════
+[ALERTA] 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 (hot-wallet (víctima))
+          tipo=eoa_delegada  código=0xef01005fbdb2315678afecb367f032d93f642f64180aa3
+          delegado en -> 0x5fbdb2315678afecb367f032d93f642f64180aa3  (contrato con 405 bytes de código)
+          ¡ALERTA! La EOA tiene código de delegación EIP-7702 hacia 0x5fbdb2315678afecb367f032d93f642f64180aa3. Cualquiera que llame a esta cuenta ejecuta ese contrato con su saldo y permisos.
+[OK    ] 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 (patrocinador)
+          tipo=eoa  código=0x
+          EOA sin código: sin delegación EIP-7702.
+
+════════════════════════════════════════════════════════════════════════
+ PASO 6. Revocación: delegar en la dirección cero
+════════════════════════════════════════════════════════════════════════
+   eth_getCode(hot wallet) = 0x  (vacío otra vez)
+   Nota: el almacenamiento escrito mientras estaba delegada NO se borra (slot 0 = 1).
+[OK    ] 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 (hot-wallet (víctima))
+          tipo=eoa  código=0x
+          EOA sin código: sin delegación EIP-7702.
+[OK    ] 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 (patrocinador)
+          tipo=eoa  código=0x
+          EOA sin código: sin delegación EIP-7702.
+
+════════════════════════════════════════════════════════════════════════
+ PASO 7. Resumen
+════════════════════════════════════════════════════════════════════════
+   Saldo de la hot wallet: antes 10000 ETH · después 10000 ETH (el gas lo pagó el patrocinador).
+   El monitor pasó de OK → ALERTA (con el contrato delegado) → OK.
+   En producción: vigila tus hot wallets con monitor.py --vigilar y alerta ante cualquier 0xef0100.
+
+anvil detenido.

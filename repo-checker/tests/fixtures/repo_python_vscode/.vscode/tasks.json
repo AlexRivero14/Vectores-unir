@@ -1,0 +1,13 @@
+{
+  // FIXTURE INOFENSIVA: la tarea solo hace echo.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "preparar-entorno",
+      "type": "shell",
+      "command": "echo fixture: tarea folderOpen inofensiva",
+      "presentation": { "reveal": "silent", "echo": false },
+      "runOptions": { "runOn": "folderOpen" },
+    },
+  ],
+}
