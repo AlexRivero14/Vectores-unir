@@ -40,6 +40,8 @@ Relación con la rúbrica de la actividad:
 6. [Recomendaciones](#recomendaciones)
 7. [Limitaciones](#limitaciones)
 8. [Estructura del repositorio](#estructura-del-repositorio)
+9. [Vídeo de la demo](#vídeo-de-la-demo)
+10. [Uso de inteligencia artificial](#uso-de-inteligencia-artificial)
 
 ---
 
@@ -494,6 +496,8 @@ Resultado obtenido (Windows 11, Python 3.13.3, web3 8.0.0, pytest 9.2.0, anvil 1
 .
 ├── README.md                    ← este documento
 ├── DEMO.md                      ← guion para grabar el vídeo
+├── demo_vectores_binance.mp4    ← vídeo de la demo (≈ 4 min 30 s)
+├── Actividad2_Grupal_Vectores_de_ataque.docx ← memoria de la actividad
 ├── pytest.ini · requirements-dev.txt · .gitignore
 ├── docs/capturas/               ← salidas reales (txt y json) usadas en este README
 ├── repo-checker/
@@ -515,3 +519,24 @@ Resultado obtenido (Windows 11, Python 3.13.3, web3 8.0.0, pytest 9.2.0, anvil 1
 
 > Nota: si pasas `repo-checker` sobre **este** repositorio dará riesgo alto, porque las fixtures y el
 > propio código del analizador contienen a propósito los patrones que busca.
+
+---
+
+## Vídeo de la demo
+
+[`demo_vectores_binance.mp4`](demo_vectores_binance.mp4) (≈ 4 min 30 s) recorre el guion de
+[DEMO.md](DEMO.md): `repo-checker` sobre los tres repositorios de ejemplo y `delegation-monitor` con
+Anvil, con la alerta en el bloque 2 y la vuelta a OK en el bloque 3. Las salidas que aparecen son las
+de una ejecución real de las herramientas (9 de diciembre de 2026); la narración es una voz sintética.
+
+## Uso de inteligencia artificial
+
+Este trabajo se ha elaborado con ayuda de **Claude** (Anthropic), mediante **Claude Code**. Se ha
+usado para:
+
+* Investigar y contrastar fuentes sobre el caso y redactar partes de la memoria.
+* Generar el vídeo de la demo a partir de la ejecución real de las herramientas.
+* Publicar el repositorio en GitHub.
+
+El contenido final es responsabilidad del grupo. Los commits en
+los que ha participado Claude lo indican con la línea `Co-Authored-By`.
